@@ -1,0 +1,5 @@
+requests
+feedparser
+curl_cffi
+lameenc
+imageio-ffmpeg

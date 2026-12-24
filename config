@@ -1,0 +1,13 @@
+[core]
+	repositoryformatversion = 0
+	filemode = false
+	bare = false
+	logallrefupdates = true
+	symlinks = false
+	ignorecase = true
+[user]
+	name = struggle0410
+	email = struggle0410@users.noreply.github.com
+[remote "origin"]
+	url = https://github.com/struggle0410/satellite-news-radio.git
+	fetch = +refs/heads/*:refs/remotes/origin/*

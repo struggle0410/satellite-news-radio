@@ -1,0 +1,13 @@
+# 运行产物（云端 Actions 用 git add -f 强制回传当期文件）
+papers.db
+news_*.mp3
+radio_*.md
+run_*.log
+# 运行状态与缓存
+.mix_state.json
+__pycache__/
+*.pyc
+# 本地试音与备份产物
+voice_samples/
+# Python 虚拟环境（如使用）
+.venv/
