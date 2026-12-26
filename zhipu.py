@@ -2,7 +2,7 @@
 """zhipu.py 智谱 AI 调用统一封装，供其他脚本 import。
 
 - API Key 从环境变量 ZHIPU_API_KEY 读取，不写入代码
-- chat/chat_json: 对话模型，默认 glm-5.3-flashx
+- chat/chat_json: 对话模型，默认 glm-5.3-flash
 - speech: GLM-TTS 语音合成（专用模型 glm-tts），返回 wav 音频字节
 - 429 限流在传输层自动退避重试（最多 3 次），业务层无需感知
 """
@@ -16,7 +16,7 @@ import requests
 
 API_URL = "https://open.bigmodel.cn/api/paas/v4/chat/completions"
 TTS_URL = "https://open.bigmodel.cn/api/paas/v4/audio/speech"
-DEFAULT_MODEL = "glm-5.3-flashx"
+DEFAULT_MODEL = "glm-5.3-flash"
 TTS_MODEL = "glm-tts"   # 智谱TTS专用模型，与对话模型相互独立
 
 
