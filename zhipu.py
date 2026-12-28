@@ -30,7 +30,15 @@ def _post_with_backoff(url, payload, timeout):
         "Content-Type": "application/json",
     }
     for attempt in range(4):  # 首次 + 最多 3 次限流重试
-        resp = requests.post(url, headers=headers, json=payload, timeout=timeout)
+        try:
+            resp = requests.post(url, headers=headers, json=payload, timeout=timeout)
+        except requests.exceptions.Timeout:
+            if attempt == 3:
+                raise  # 超时重试次数用尽，交由业务层处理
+            wait = 30 * (attempt + 1)
+            print(f"[zhipu] 请求超时，等待 {wait}s 后重试 ({attempt + 1}/3)")
+            time.sleep(wait)
+            continue
         if resp.status_code != 429:
             resp.raise_for_status()
             return resp
