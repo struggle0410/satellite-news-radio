@@ -3,3 +3,4 @@ feedparser
 curl_cffi
 lameenc
 imageio-ffmpeg
+edge-tts
