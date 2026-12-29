@@ -140,7 +140,7 @@ def prepare_dry(voice, dry):
 
 def main():
     date_compact = sys.argv[1] if len(sys.argv) > 1 else f"{datetime.now():%Y%m%d}"
-    voice = BASE_DIR / f"news_{date_compact}.mp3"
+    voice = BASE_DIR / "out" / f"news_{date_compact}.mp3"
     if not voice.exists():
         raise FileNotFoundError(f"未找到干声 {voice}，请先运行 tts.py")
     bgm_files = sorted(BGM_DIR.glob("*.mp3"))
@@ -148,7 +148,7 @@ def main():
         raise FileNotFoundError(f"BGM 目录为空: {BGM_DIR}，请放入免版权曲目并登记 CREDITS.md")
     bgm = bgm_files[0]
 
-    dry = BASE_DIR / f"news_{date_compact}_dry.mp3"
+    dry_path = BASE_DIR / "out" / f"news_{date_compact}_dry.mp3"
     source, _ = prepare_dry(voice, dry)
     mix(source, bgm, voice)   # 成品覆盖 news_YYYYMMDD.mp3
     MIX_STATE.write_text(json.dumps({"processed": _md5(voice)}, ensure_ascii=False),
