@@ -149,7 +149,7 @@ def main():
     bgm = bgm_files[0]
 
     dry_path = BASE_DIR / "out" / f"news_{date_compact}_dry.mp3"
-    source, _ = prepare_dry(voice, dry)
+    source, _ = prepare_dry(voice, dry_path)
     mix(source, bgm, voice)   # 成品覆盖 news_YYYYMMDD.mp3
     MIX_STATE.write_text(json.dumps({"processed": _md5(voice)}, ensure_ascii=False),
                          encoding="utf-8")
