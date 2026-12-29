@@ -132,7 +132,8 @@ def main():
         print("[daily_report] 今日无 score>=6 头条, 生成「今日无头条」简版")
         report = NO_HEADLINE_TEMPLATE.format(date_cn=date_cn)
 
-    out_path = BASE_DIR / f"radio_{date_compact}.md"
+    out_path = BASE_DIR / "out" / f"radio_{date_compact}.md"
+    out_path.parent.mkdir(parents=True, exist_ok=True)
     out_path.write_text(report, encoding="utf-8")
     print(f"[daily_report] 字数统计: {count_chars(report)} 字 -> {out_path}\n")
     print(report)
